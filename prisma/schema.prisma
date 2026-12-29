@@ -1,0 +1,32 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model Caregiver {
+  id          String   @id @default(cuid())
+  name        String
+  city        String
+  ratePerHour Float
+  skills      String   // comma separated
+  verified    Boolean  @default(false)
+  phone       String?
+  createdAt   DateTime @default(now())
+  bookings    Booking[]
+}
+
+model Booking {
+  id          String    @id @default(cuid())
+  familyName  String
+  caregiverId String
+  caregiver   Caregiver @relation(fields: [caregiverId], references: [id])
+  date        DateTime
+  hours       Int
+  notes       String?
+  status      String    @default("pending")
+  createdAt   DateTime  @default(now())
+}
